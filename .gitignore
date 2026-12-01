@@ -1,0 +1,21 @@
+# Private workspaces and search history
+.runtime/
+outputs/
+data/
+reports/
+config/automation.json
+*-startup-search.md
+jobdevelop-context.json
+.env
+.env.*
+cookies.json
+
+# Local build and development files
+dist/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+.DS_Store
+Thumbs.db

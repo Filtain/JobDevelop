@@ -1,0 +1,4 @@
+interface:
+  display_name: "JobDevelop 求职助手"
+  short_description: "从简历项目出发检索四个平台，匹配岗位要求并生成可投递的本地清单"
+  default_prompt: "使用 $jobdevelop，根据我的简历和求职意向搜索四个平台，把匹配岗位整理成 Excel。"

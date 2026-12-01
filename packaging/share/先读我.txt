@@ -1,0 +1,22 @@
+JobDevelop 求职助手 · 安装与使用
+
+适用环境
+本版在 macOS 的 Codex 桌面环境验证。岗位搜索需要联网；解析文档与浏览器检索可使用常规 Python 和 Node 依赖，也支持 Codex 配套运行库。普通 Excel 导出支持 openpyxl。运行脚本的 doctor 命令可检查依赖。
+
+安装
+1. 解压整个 ZIP，保持“安装到 Codex.command”和 jobdevelop 文件夹在一起。
+2. 双击“安装到 Codex.command”，看到“已安装”后，在 Codex 中打开自己的求职工作区并新建对话。
+3. 已安装旧版时，双击同一安装入口，输入 y 确认升级。程序将旧版保存在 Codex 主目录的 skill-install-backups/。
+4. 从解压目录运行下列命令可查询备份并恢复。省略备份编号时恢复最新一份。
+   sh "./安装到 Codex.command" --list-backups
+   sh "./安装到 Codex.command" --rollback 备份编号
+5. 如需手动安装，可把整个 jobdevelop 文件夹复制到 Codex 主目录下的 skills/。如已设置 CODEX_HOME，则使用该位置。
+
+第一次使用
+在新的 Codex 对话中粘贴：
+使用 $jobdevelop 帮我找实习。先向我要简历，核对我的项目，再问我想去的公司和岗位，最后把匹配的岗位整理成 Excel。
+
+按提示提供自己的简历，确认项目后再开始搜索。档案保存在当前求职工作区的 .runtime/profiles/。Excel 默认写到可见的 outputs/，首页展示本轮变化和平台覆盖，助手会提供表格链接。
+
+平台与投递
+BOSS 直聘优先使用已连接的求职者只读后端 MCP，也支持通过 BOSS_MCP_URL 指定自己的 HTTP MCP 服务。接入方式见 jobdevelop/references/search.md。未配置服务时，Codex 会搜索 BOSS 公开岗位。浏览器检索需要显式选择。实习僧、领英和小红书按各自的接入方式搜索，需要登录时由本人操作。小红书需要可用的本机 MCP 服务或已连接的工具；内置服务安装器适用于 Apple Silicon Mac。个人邮箱只在你选择具体岗位、确认收件人和简历并要求发送时使用。

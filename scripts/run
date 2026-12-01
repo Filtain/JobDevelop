@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+umask 077
+scripts_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+export PYTHONDONTWRITEBYTECODE=1
+runtime="$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies"
+python_bin="$runtime/python/bin/python3"
+if [ ! -x "$python_bin" ]; then python_bin=python3; fi
+if [ -z "${JOBDEVELOP_NODE_MODULES:-}" ] && [ -d "$runtime/node/node_modules" ]; then
+    export JOBDEVELOP_NODE_MODULES="$runtime/node/node_modules"
+fi
+if [ -z "${JOBDEVELOP_NODE:-}" ] && ! command -v node >/dev/null 2>&1 && [ -x "$runtime/node/bin/node" ]; then
+    export JOBDEVELOP_NODE="$runtime/node/bin/node"
+fi
+exec "${JOBDEVELOP_PYTHON:-$python_bin}" "$scripts_dir/run.py" "$@"
